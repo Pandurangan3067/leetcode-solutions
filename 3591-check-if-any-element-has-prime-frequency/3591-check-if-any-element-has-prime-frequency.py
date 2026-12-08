@@ -1,12 +1,19 @@
+from collections import Counter 
 class Solution:
-    def checkPrimeFrequency(self, a: List[int]) -> bool:
-        d=dict()
-        for i in a:
-            if i not in d:
-                d[i]=1
-            else:
-                d[i]=d[i]+1
-        for i in d.values():
-            if i in {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97}:
+    def checkPrimeFrequency(self, nums: List[int]) -> bool:
+        res = Counter(nums)
+        ans = []
+        for val in res.values():
+            ans.append(val)
+        
+        for i in range(len(ans)):
+            is_prime = True 
+            if ans[i] < 2:
+                continue 
+            for j in range(2 , int(ans[i] ** 0.5) + 1):
+                if ans[i] % j == 0:
+                    is_prime = False 
+                    break 
+            if is_prime:
                 return True
-        return False
+        return False 
