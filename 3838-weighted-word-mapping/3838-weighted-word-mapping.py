@@ -1,10 +1,9 @@
 class Solution:
     def mapWordWeights(self, words: List[str], weights: List[int]) -> str:
-        a="abcdefghijklmnopqrstuvwxyz"
-        r=""
-        for w in words:
-            s=0
-            for c in w:
-                s+=weights[a.index(c)]
-            r+=a[(s%26+1)*-1]
-        return r
+        output = ''
+        for i in words:
+            weight = 0
+            for char in i:
+                weight += weights[ord(char) - 97]
+            output += chr(122 - weight%26)
+        return output
