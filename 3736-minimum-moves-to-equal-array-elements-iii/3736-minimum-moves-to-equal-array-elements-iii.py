@@ -1,3 +1,7 @@
 class Solution:
     def minMoves(self, nums: List[int]) -> int:
-        return len(nums) * max(nums) - sum(nums)
+        m = max(nums)
+        count = 0
+        for n in nums:
+            count += m-n
+        return count
