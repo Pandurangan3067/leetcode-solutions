@@ -1,7 +1,8 @@
 class Solution:
     def smallestIndex(self, a: List[int]) -> int:
         for i in range(len(a)):
-            s,n=0,a[i]
+            s=0
+            n=a[i]
             while n>0:
                 s+=n%10
                 n//=10
