@@ -1,7 +1,7 @@
 class Solution:
-    def elevatorRequests(self, n: int, a: list[int]) -> int:
-        s,c=0,0
-        for i in range(len(a)):
-            s+=abs(c-a[i])
-            c=a[i]
-        return s
+    def elevatorRequests(self, n: int, requests: list[int]) -> int:
+        
+        ans = requests[0]
+        for i in range(1,len(requests)):
+            ans += abs(requests[i] - requests[i-1])
+        return ans
