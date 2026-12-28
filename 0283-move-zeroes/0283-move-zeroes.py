@@ -10,6 +10,6 @@ class Solution:
                 a[s]=a[i]
                 s+=1
                 
-        for i in range(s,n):
-            a[i]=0
-        
+        while s<n:
+            a[s]=0
+            s+=1
