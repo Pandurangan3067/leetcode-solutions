@@ -4,10 +4,6 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        r=[]
-        for n in nums:
-            r+=[n**2]
-        r.sort()
-        return r
-
-        
+        ans = [i*i for i in nums]
+        ans.sort()
+        return ans
